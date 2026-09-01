@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Dengue Prediction System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-icon">&#x2695;</span>
+                <div>
+                    <strong>MedAI</strong>
+                    <small>Enterprise Dengue Screening</small>
+                </div>
+            </div>
+            <div class="topbar-actions">
+                <nav class="topnav" aria-label="Primary navigation">
+                    <a href="#hero">Overview</a>
+                    <a href="#patient-info">Patient Info</a>
+                    <a href="#prediction-result">Results</a>
+                    <a href="#ai-dashboard">Analytics</a>
+                </nav>
+                <button id="presentation-toggle" type="button" class="btn-outline" aria-pressed="false" aria-label="Toggle presentation mode">Presentation Mode</button>
+                <button id="theme-toggle" type="button" class="btn-toggle" aria-label="Toggle dark mode">Dark Mode</button>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero" id="hero">
+                <div class="hero-copy">
+                    <span class="eyebrow">AI-Powered Healthcare Intelligence</span>
+                    <h1 id="project-hero-title">AI-Based Dengue Prediction System</h1>
+                    <p id="project-hero-description">Instant CBC screening, explainable model behavior, and dashboard insights designed for care teams and healthcare leadership.</p>
+                    <div class="hero-actions">
+                        <a href="#patient-info" class="btn-primary">Start Assessment</a>
+                        <a href="#prediction-result" class="btn-secondary">View Results</a>
+                    </div>
+
+                    <div class="hero-stats" aria-label="Dashboard statistics">
+                        <article class="stat-card hero-stat">
+                            <span class="stat-label">Prediction Accuracy</span>
+                            <strong id="project-accuracy-value"></strong>
+                            <p id="project-accuracy-description"></p>
+                        </article>
+                        <article class="stat-card hero-stat">
+                            <span class="stat-label">CBC Parameters</span>
+                            <strong id="project-feature-value"></strong>
+                            <p id="project-feature-description"></p>
+                        </article>
+                        <article class="stat-card hero-stat">
+                            <span class="stat-label">AI Model</span>
+                            <strong id="project-model-value"></strong>
+                            <p id="project-algorithms"></p>
+                        </article>
+                        <article class="stat-card hero-stat">
+                            <span class="stat-label">Instant Analysis</span>
+                            <strong id="project-analysis-value"></strong>
+                            <p id="project-analysis-description"></p>
+                        </article>
+                    </div>
+                </div>
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="hero-panel">
+                        <div class="hero-shape hero-shape-a"></div>
+                        <div class="hero-shape hero-shape-b"></div>
+                        <div class="hero-illustration">
+                            <div class="hero-chart">
+                                <div class="hero-chart-bar bar-1"></div>
+                                <div class="hero-chart-bar bar-2"></div>
+                                <div class="hero-chart-bar bar-3"></div>
+                                <div class="hero-chart-bar bar-4"></div>
+                            </div>
+                            <div class="hero-card-mini">
+                                <span id="project-feature-label">AI Clinical View</span>
+                                <strong id="project-feature-detail">Explainable dengue risk</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="quick-actions-section glass-card" aria-labelledby="quick-actions-heading">
+                <div class="section-header quick-actions-header">
+                    <div>
+                        <h3 id="quick-actions-heading">Quick Actions</h3>
+                        <p>Navigate your diagnostics workflow with one-click controls.</p>
+                    </div>
+                </div>
+                <div class="quick-actions-grid">
+                    <button type="button" id="action-new-prediction" class="quick-action-card" aria-label="Start a new prediction">New Prediction</button>
+                    <button type="button" id="action-load-positive" class="quick-action-card" aria-label="Load dengue positive sample">Load Positive Sample</button>
+                    <button type="button" id="action-load-negative" class="quick-action-card" aria-label="Load dengue negative sample">Load Negative Sample</button>
+                    <button type="button" id="action-reset-dashboard" class="quick-action-card" aria-label="Reset the dashboard">Reset Dashboard</button>
+                    <button type="button" id="action-print-report" class="quick-action-card" aria-label="Print the medical report">Print Report</button>
+                    <button type="button" id="action-download-report" class="quick-action-card" aria-label="Download the medical report">Download Report</button>
+                </div>
+            </section>
+
+            <section class="dashboard-grid">
+                <section class="card glass-card" id="patient-info">
+                    <div class="card-header">
+                        <div>
+                            <h3>Patient Information</h3>
+                            <p>Provide CBC values for accurate dengue risk prediction.</p>
+                        </div>
+                        <span class="card-label">Input</span>
+                    </div>
+                    <form id="prediction-form" action="{{ url_for('predict') }}" method="POST">
+                        <div id="field-grid" class="form-grid"></div>
+                        <div class="form-actions">
+                            <div class="form-action-group">
+                                <button type="button" id="load-positive-sample" class="btn-secondary">Load Dengue Positive</button>
+                                <button type="button" id="load-negative-sample" class="btn-secondary">Load Dengue Negative</button>
+                                <button type="button" id="reset-form" class="btn-secondary">Reset Form</button>
+                            </div>
+                            <button type="submit" class="btn-primary">Predict</button>
+                        </div>
+                        <div id="form-error" class="error-message"></div>
+                    </form>
+                </section>
+
+                <section class="card glass-card result-panel" id="prediction-result">
+                    <div class="card-header">
+                        <div>
+                            <h3>Prediction Result</h3>
+                            <p>Review the model outcome, confidence score, and guidance.</p>
+                        </div>
+                        <span class="card-label">Result</span>
+                    </div>
+                    <div id="result-card" class="result-card">
+                        <div class="result-header">
+                            <div>
+                                <h4>Model Status</h4>
+                                <div id="result-status" class="status-pill">Awaiting input</div>
+                            </div>
+                            <div id="result-icon" class="result-icon neutral">&#x2695;</div>
+                        </div>
+
+                        <div id="empty-state" class="empty-state">
+                            <div class="empty-icon" aria-hidden="true">🩺</div>
+                            <div>
+                                <h4>Start your first AI screening</h4>
+                                <p>Load a sample profile or complete the form, then submit to see prediction analytics and report.</p>
+                            </div>
+                        </div>
+
+                        <div class="result-ring">
+                            <div class="ring-shell">
+                                <svg viewBox="0 0 120 120" aria-hidden="true" class="confidence-ring">
+                                    <circle class="ring-track" cx="60" cy="60" r="52" />
+                                    <circle id="confidence-circle" class="ring-progress" cx="60" cy="60" r="52" />
+                                </svg>
+                                <div class="ring-value">
+                                    <span id="confidence-text">—</span><small>%</small>
+                                </div>
+                            </div>
+                            <div class="result-display">
+                                <div id="result-text" class="result-title">No prediction yet</div>
+                                <p id="guidance-text" class="info">Submit CBC values to view the model's assessment.</p>
+                            </div>
+                        </div>
+
+                        <div class="result-meta">
+                            <div class="meta-card">
+                                <span>Risk Level</span>
+                                <strong id="risk-level">Pending</strong>
+                            </div>
+                            <div class="meta-card recommendation-card">
+                                <span>Recommendation</span>
+                                <p id="recommendation-text">Provide CBC data for a personalized next step.</p>
+                            </div>
+                        </div>
+
+                        <div id="loading-overlay" class="loading-overlay hidden">
+                            <div class="spinner"></div>
+                            <span>Analyzing CBC report...</span>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <section class="prediction-history-section glass-card" id="prediction-history-section">
+                <div class="section-header">
+                    <div>
+                        <h3>Prediction History</h3>
+                        <p>Review your last five session predictions and reopen the desired report instantly.</p>
+                    </div>
+                </div>
+                <div id="history-list" class="history-list" aria-live="polite"></div>
+                <p class="info history-empty" id="history-empty">No predictions yet. Run a model prediction to populate this history.</p>
+            </section>
+
+            <section class="ai-dashboard-section" id="ai-dashboard" aria-labelledby="ai-dashboard-heading" hidden>
+                <div class="section-header">
+                    <div>
+                        <h3 id="ai-dashboard-heading">AI Health Analytics Dashboard</h3>
+                        <p>Advanced clinical insights are generated from the entered CBC values and prediction output.</p>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <article class="stat-card blue-card">
+                        <span class="stat-label">Prediction</span>
+                        <strong id="dashboard-stat-prediction">—</strong>
+                    </article>
+                    <article class="stat-card blue-card">
+                        <span class="stat-label">Confidence</span>
+                        <strong id="dashboard-stat-confidence">—</strong>
+                    </article>
+                    <article class="stat-card blue-card">
+                        <span class="stat-label">Health Score</span>
+                        <strong id="dashboard-stat-health">—</strong>
+                    </article>
+                    <article class="stat-card blue-card">
+                        <span class="stat-label">Risk Level</span>
+                        <strong id="dashboard-stat-risk">—</strong>
+                    </article>
+                    <article class="stat-card blue-card">
+                        <span class="stat-label">CBC Status</span>
+                        <strong id="dashboard-stat-cbc-status">—</strong>
+                    </article>
+                </div>
+
+                <div class="analytics-main-grid">
+                    <section class="report-panel health-score-panel" aria-labelledby="health-score-heading">
+                        <div class="health-score-header">
+                            <div>
+                                <h4 id="health-score-heading">Overall Health Score</h4>
+                                <p>Score is based on prediction confidence and CBC abnormalities.</p>
+                            </div>
+                        </div>
+                        <div class="health-score-body">
+                            <div class="health-ring-shell">
+                                <svg viewBox="0 0 140 140" class="health-ring" aria-hidden="true">
+                                    <circle class="health-track" cx="70" cy="70" r="58"></circle>
+                                    <circle id="health-score-circle" class="health-progress" cx="70" cy="70" r="58"></circle>
+                                </svg>
+                                <div class="health-ring-value">
+                                    <span id="health-score-text">0</span><small>%</small>
+                                </div>
+                            </div>
+                            <div class="health-score-meta">
+                                <span id="health-score-level" class="health-score-level">—</span>
+                                <p id="health-score-note">Calculation combines CBC metrics with AI confidence.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="report-panel risk-meter-panel" aria-labelledby="risk-meter-heading">
+                        <div class="health-score-header">
+                            <div>
+                                <h4 id="risk-meter-heading">Risk Meter</h4>
+                                <p>Visual risk level based on model confidence and CBC abnormalities.</p>
+                            </div>
+                        </div>
+                        <div class="risk-meter-wrap" aria-label="Risk meter">
+                            <div class="risk-meter-track">
+                                <span class="risk-level-chip low">Low Risk</span>
+                                <span class="risk-level-chip moderate">Moderate Risk</span>
+                                <span class="risk-level-chip high">High Risk</span>
+                                <span class="risk-level-chip critical">Critical Risk</span>
+                                <div id="risk-meter-indicator" class="risk-meter-indicator" aria-hidden="true"></div>
+                            </div>
+                            <div class="risk-meter-labels">
+                                <span id="dashboard-risk-text">—</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <section class="analytics-grid insights-grid">
+                    <article class="report-panel" aria-labelledby="explainability-heading">
+                        <h4 id="explainability-heading">Why did the AI predict this?</h4>
+                        <ul id="dashboard-explanation-list" class="explanation-list"></ul>
+                    </article>
+
+                    <article class="report-panel" aria-labelledby="abnormality-summary-heading">
+                        <h4 id="abnormality-summary-heading">CBC Abnormality Summary</h4>
+                        <div class="abnormality-badges">
+                            <div class="abnormality-pill normal"><strong id="dashboard-abnormal-normal">0</strong><span>Normal</span></div>
+                            <div class="abnormality-pill borderline"><strong id="dashboard-abnormal-borderline">0</strong><span>Borderline</span></div>
+                            <div class="abnormality-pill abnormal"><strong id="dashboard-abnormal-abnormal">0</strong><span>Abnormal</span></div>
+                        </div>
+                        <p class="info">Count of parameters grouped by clinical status.</p>
+                    </article>
+                </section>
+
+                <section class="report-panel" aria-labelledby="parameter-insights-heading">
+                    <h4 id="parameter-insights-heading">Parameter Insights</h4>
+                    <div id="dashboard-parameter-insights" class="parameter-insights-grid"></div>
+                </section>
+
+                <section class="report-panel recommendation-panel" aria-labelledby="clinical-recommendation-heading">
+                    <h4 id="clinical-recommendation-heading">Clinical Recommendation</h4>
+                    <ul id="dashboard-recommendation-list" class="recommendation-list"></ul>
+                </section>
+
+                <section class="report-panel smart-insights-panel" aria-labelledby="smart-insights-heading">
+                    <h4 id="smart-insights-heading">Smart Insights</h4>
+                    <ul id="dashboard-smart-insights" class="recommendation-list"></ul>
+                </section>
+
+                <section class="report-panel feature-importance-panel" aria-labelledby="feature-importance-heading">
+                    <h4 id="feature-importance-heading">Risk Contribution & Feature Importance</h4>
+                    <p class="info">Top CBC features impacting the AI prediction and why they matter.</p>
+                    <div id="dashboard-feature-importance" class="importance-grid"></div>
+                </section>
+
+                <section class="report-panel decision-flow-panel" aria-labelledby="decision-flow-heading">
+                    <h4 id="decision-flow-heading">Decision Flow & Clinical Interpretation</h4>
+                    <ul id="dashboard-decision-flow" class="decision-flow-list"></ul>
+                    <p class="info">This summary translates the AI reasoning into clinician-friendly guidance.</p>
+                </section>
+
+                <section class="report-panel education-panel" aria-labelledby="education-notes-heading">
+                    <h4 id="education-notes-heading">Explainability Notes</h4>
+                    <ul id="dashboard-education-notes" class="education-note-list"></ul>
+                </section>
+            </section>
+
+            <section class="analysis-section" id="cbc-summary" aria-labelledby="cbc-summary-heading">
+                <div class="section-header">
+                    <div>
+                        <h3 id="cbc-summary-heading">CBC Summary Panel</h3>
+                        <p>Review entered CBC parameters, value ranges, and clinical status for each measurement.</p>
+                    </div>
+                </div>
+
+                <div id="cbc-summary-grid" class="cbc-summary-grid" aria-live="polite"></div>
+
+                <div class="ai-summary-card" aria-live="polite">
+                    <h4>AI Clinical Summary</h4>
+                    <p id="ai-summary-text">Enter values and submit for a professional clinical summary generated by the prediction model.</p>
+                </div>
+
+                <p class="medical-disclaimer">This AI prediction is intended only for screening purposes and should not replace professional medical diagnosis.</p>
+            </section>
+
+            <section class="medical-report-section" id="medical-report" aria-labelledby="medical-report-heading" hidden>
+                <div class="section-header">
+                    <div>
+                        <h3 id="medical-report-heading">Medical Report</h3>
+                        <p>A professional healthcare report generated from the prediction results and the entered CBC parameters.</p>
+                    </div>
+                    <div class="report-actions">
+                        <button type="button" id="export-report" class="btn-secondary" aria-label="Export medical report as JSON">Export JSON</button>
+                        <button type="button" id="download-report" class="btn-secondary" aria-label="Download medical report as PDF">Download PDF</button>
+                        <button type="button" id="print-report" class="btn-primary" aria-label="Print medical report">Print Report</button>
+                    </div>
+                </div>
+
+                <article class="report-card" aria-live="polite">
+                    <div class="report-grid">
+                        <section class="report-panel" aria-labelledby="patient-info-heading">
+                            <h4 id="patient-info-heading">Patient Information</h4>
+                            <dl class="patient-info-list">
+                                <div>
+                                    <dt>Gender</dt>
+                                    <dd id="report-gender">—</dd>
+                                </div>
+                                <div>
+                                    <dt>Age</dt>
+                                    <dd id="report-age">—</dd>
+                                </div>
+                                <div>
+                                    <dt>Date & Time</dt>
+                                    <dd id="report-date">—</dd>
+                                </div>
+                            </dl>
+                        </section>
+
+                        <section class="report-panel" aria-labelledby="prediction-summary-heading">
+                            <h4 id="prediction-summary-heading">Prediction Summary</h4>
+                            <dl class="summary-list">
+                                <div>
+                                    <dt>Prediction</dt>
+                                    <dd id="report-prediction">—</dd>
+                                </div>
+                                <div>
+                                    <dt>Confidence</dt>
+                                    <dd id="report-confidence">—</dd>
+                                </div>
+                                <div>
+                                    <dt>Health Score</dt>
+                                    <dd id="report-health-score">—</dd>
+                                </div>
+                                <div>
+                                    <dt>Risk Level</dt>
+                                    <dd id="report-risk">—</dd>
+                                </div>
+                                <div>
+                                    <dt>Recommendation</dt>
+                                    <dd id="report-recommendation">—</dd>
+                                </div>
+                            </dl>
+                        </section>
+                    </div>
+
+                    <section class="report-table-wrap" aria-labelledby="cbc-report-heading">
+                        <div class="report-table-header">
+                            <h4 id="cbc-report-heading">CBC Report Table</h4>
+                            <p class="report-table-note">Parameter values, units, normal ranges, and status evaluations.</p>
+                        </div>
+                        <div class="table-scroll">
+                            <table class="report-table" aria-describedby="report-table-desc">
+                                <caption id="report-table-desc">CBC parameter table showing values, units, normal ranges, and status.</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Parameter</th>
+                                        <th scope="col">Value</th>
+                                        <th scope="col">Unit</th>
+                                        <th scope="col">Normal Range</th>
+                                        <th scope="col">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="report-table-body"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="report-panel" aria-labelledby="report-ai-summary-heading">
+                        <h4 id="report-ai-summary-heading">AI Clinical Summary</h4>
+                        <p id="report-ai-summary">—</p>
+                    </section>
+
+                    <p class="medical-disclaimer report-disclaimer">This AI-generated report is intended only for screening purposes and should not replace professional medical diagnosis.</p>
+                </article>
+            </section>
+
+            <footer class="site-footer" aria-label="Site footer">
+                <div class="footer-grid">
+                    <div>
+                        <strong id="project-title">MedAI Dengue Screening</strong>
+                        <p id="project-dataset">AI-Based Dengue Prediction System</p>
+                    </div>
+                    <div>
+                        <span class="footer-label">Technology Stack</span>
+                        <p>Flask · JavaScript · CSS · Explainable AI</p>
+                    </div>
+                    <div>
+                        <span class="footer-label">Developer</span>
+                        <p>Healthcare AI Team</p>
+                    </div>
+                    <div>
+                        <span class="footer-label">Version</span>
+                        <p id="project-version">Version 1.0</p>
+                    </div>
+                </div>
+            </footer>
+        </main>
+        <div id="global-loading-overlay" class="global-loading-overlay hidden" aria-hidden="true">
+            <div class="global-loader-shell">
+                <div class="loader-ring"></div>
+                <p>AI scanning patient data...</p>
+                <div class="loader-progress-bar"><span id="loader-progress" style="width: 0%"></span></div>
+            </div>
+        </div>
+    </div>
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
